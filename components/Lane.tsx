@@ -21,11 +21,12 @@ type LaneProps<T extends Theme> = {
   onStart: () => void;
   onLand: () => void;
   wide?: boolean;
+  disabled?: boolean;
 };
 
 export default function Lane<T extends Theme>({
   id, title, storeKey, items, emptyResult, emptyHint,
-  renderCard, renderExtra, hint, busy, onStart, onLand, wide = false,
+  renderCard, renderExtra, hint, busy, onStart, onLand, wide = false, disabled = false,
 }: LaneProps<T>) {
   const isClient = useIsClient();
   const [last, setLast] = useStoredValue(storeKey);
@@ -34,7 +35,7 @@ export default function Lane<T extends Theme>({
   const [winner, setWinner] = useState<T | null>(null); // hasil terakhir yang sudah mendarat
 
   const roll = () => {
-    if (busy) return;
+    if (busy || disabled) return;
     // Pemenang ditentukan di awal dan tidak berubah selama spin.
     const next = pickWeighted(items, last);
     setReel(spinReel(reel, items, next));
@@ -57,7 +58,7 @@ export default function Lane<T extends Theme>({
   const titleId = `${id}Title`;
 
   return (
-    <section className={styles.lane} data-state={status} data-rarity={rarity} aria-labelledby={titleId}>
+    <section className={styles.lane} data-state={status} data-rarity={rarity} data-disabled={disabled} aria-labelledby={titleId}>
       <div className={styles.band}>
         <div className={styles.reel} aria-hidden="true">
           {/* Posisi dihitung CSS dari indeks: tanpa mengukur DOM, aman saat resize */}
@@ -104,10 +105,10 @@ export default function Lane<T extends Theme>({
 
         <div className={styles.foot}>
           {/* aria-disabled (bukan disabled) agar fokus keyboard tetap di tombol */}
-          <button className={styles.button} type="button" onClick={roll} aria-disabled={busy}>
+          <button className={styles.button} type="button" onClick={roll} aria-disabled={busy || disabled}>
             Roll
           </button>
-          <p className={styles.last}>{last && `Last time: ${last}`}</p>
+          <p className={styles.last}>{!disabled && last && `Last time: ${last}`}</p>
         </div>
       </div>
     </section>

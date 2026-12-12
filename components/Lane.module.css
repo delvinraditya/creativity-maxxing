@@ -12,13 +12,13 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(40% 90% at 50% 50%, color-mix(in srgb, var(--rarity-color, var(--sky)) 30%, transparent), transparent 70%);
+  background: radial-gradient(40% 90% at 50% 50%, color-mix(in srgb, var(--rarity-color, var(--accent)) 30%, transparent), transparent 70%);
   opacity: .5;
   transition: opacity .6s;
   pointer-events: none;
 }
 .lane:not([data-state="idle"]) .band::before { opacity: 1; }
-.lane[data-state="done"] .band { box-shadow: 0 0 70px color-mix(in srgb, var(--rarity-color, var(--sky)) 35%, transparent); }
+.lane[data-state="done"] .band { box-shadow: 0 0 70px color-mix(in srgb, var(--rarity-color, var(--accent)) 35%, transparent); }
 
 .reel {
   position: relative;
@@ -63,8 +63,8 @@
   left: 50%;
   width: 2px;
   translate: -50% 0;
-  background: linear-gradient(transparent, var(--ice) 18%, var(--ice) 82%, transparent);
-  box-shadow: 0 0 18px 2px rgb(98 186 242 / .7);
+  background: linear-gradient(transparent, var(--ink) 18%, var(--ink) 82%, transparent);
+  box-shadow: 0 0 18px 2px color-mix(in srgb, var(--accent) 70%, transparent);
   transition: box-shadow .4s;
   pointer-events: none;
   z-index: 2;
@@ -78,10 +78,10 @@
   height: 10px;
   translate: -50% 0;
   rotate: 45deg;
-  background: var(--ice);
+  background: var(--ink);
 }
-.lane[data-state="spinning"] .marker { box-shadow: 0 0 30px 6px rgb(98 186 242 / .95); }
-.lane[data-state="done"] .marker { box-shadow: 0 0 26px 4px color-mix(in srgb, var(--rarity-color, var(--sky)) 85%, transparent); }
+.lane[data-state="spinning"] .marker { box-shadow: 0 0 30px 6px color-mix(in srgb, var(--accent) 95%, transparent); }
+.lane[data-state="done"] .marker { box-shadow: 0 0 26px 4px color-mix(in srgb, var(--rarity-color, var(--accent)) 85%, transparent); }
 
 /* ---------- PLATE ---------- */
 .plate {
@@ -114,10 +114,10 @@
   top: 22px;
   right: 24px;
   padding: 4px 12px 4px 10px;
-  border: 1px solid color-mix(in srgb, var(--rarity-color, var(--ice)) 60%, transparent);
+  border: 1px solid color-mix(in srgb, var(--rarity-color, var(--ink)) 60%, transparent);
   border-radius: 999px;
-  background: color-mix(in srgb, var(--rarity-color, var(--ice)) 18%, transparent);
-  color: var(--ice);
+  background: color-mix(in srgb, var(--rarity-color, var(--ink)) 18%, transparent);
+  color: var(--ink);
   font: 700 .75rem / 1.4 var(--font-body);
 }
 .tag::before {
@@ -127,8 +127,8 @@
   height: 7px;
   margin-right: 7px;
   border-radius: 50%;
-  background: var(--rarity-color, var(--ice));
-  box-shadow: 0 0 8px var(--rarity-color, var(--ice));
+  background: var(--rarity-color, var(--ink));
+  box-shadow: 0 0 8px var(--rarity-color, var(--ink));
 }
 
 .result {
@@ -152,18 +152,22 @@
 .button {
   min-height: 44px;
   padding: 12px 32px;
-  border: 1px solid var(--ice);
+  border: 1px solid var(--ink);
   border-radius: 999px;
-  background: var(--ice);
-  color: var(--navy);
+  background: var(--ink);
+  color: var(--bg);
   font: 700 1rem var(--font-body);
   cursor: pointer;
-  box-shadow: 0 8px 28px rgb(98 186 242 / .35);
+  box-shadow: 0 8px 28px color-mix(in srgb, var(--accent) 35%, transparent);
   transition: transform .2s, background .2s, opacity .2s;
 }
 .button:hover { background: #fff; transform: translateY(-2px); }
 .button:active { transform: scale(.97); }
-.button[aria-disabled="true"] { opacity: .45; cursor: progress; transform: none; background: var(--ice); }
+.button[aria-disabled="true"] { opacity: .45; cursor: progress; transform: none; background: var(--ink); }
+
+/* ---------- REEL NONAKTIF ---------- */
+.lane[data-disabled="true"] .band { opacity: .35; filter: grayscale(1); }
+.lane[data-disabled="true"] .button { cursor: not-allowed; box-shadow: none; }
 
 /* ---------- EFEK ---------- */
 /* Muncul setelah suara land terdengar */
@@ -180,7 +184,7 @@
 }
 
 @supports not (backdrop-filter: blur(1px)) {
-  .band, .plate { background: rgb(13 58 92 / .88); }
+  .band, .plate { background: color-mix(in srgb, var(--bg) 88%, transparent); }
 }
 
 /* Spin tetap ada (inti aplikasi & sinkron suara); hanya gerak dekoratif yang dihapus */

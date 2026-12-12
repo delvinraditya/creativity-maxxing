@@ -5,7 +5,7 @@ import styles from "./PaletteResult.module.css";
 function labelColor(hex: string) {
   const n = parseInt(hex.slice(1), 16);
   const luma = ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000;
-  return luma > 150 ? "#0D3A5C" : "#fff";
+  return luma > 150 ? "var(--bg)" : "#fff";
 }
 
 export default function PaletteResult({ palette }: { palette: Palette | null }) {

@@ -1,0 +1,38 @@
+.card {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  top: max(16px, env(safe-area-inset-top));
+  z-index: 20;
+  width: min(240px, 100vw - 108px);
+  /* sisakan ruang untuk logo */
+  padding: 10px 12px 12px;
+  border: 1px solid var(--glass-line);
+  border-radius: 20px;
+  background: var(--glass), color-mix(in srgb, var(--bg-deep) 72%, transparent);
+  backdrop-filter: var(--blur);
+  box-shadow: 0 12px 32px rgb(0 0 0 / .4);
+}
+
+.label {
+  display: block;
+  margin: 0 2px 6px;
+  font: 700 .72rem var(--font-body);
+  color: var(--muted);
+}
+
+.select {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--glass-line);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 700 .9rem var(--font-body);
+  cursor: pointer;
+}
+
+.select:disabled {
+  opacity: .5;
+  cursor: progress;
+}

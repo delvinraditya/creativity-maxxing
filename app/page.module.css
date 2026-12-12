@@ -6,9 +6,9 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(60vmax 40vmax at 12% 8%, rgb(98 186 242 / .32), transparent 60%),
-    radial-gradient(50vmax 40vmax at 92% 85%, rgb(232 244 253 / .16), transparent 60%),
-    linear-gradient(180deg, rgb(7 31 51 / .78), rgb(13 58 92 / .84));
+    radial-gradient(60vmax 40vmax at 12% 8%, color-mix(in srgb, var(--accent) 32%, transparent), transparent 60%),
+    radial-gradient(50vmax 40vmax at 92% 85%, color-mix(in srgb, var(--ink) 16%, transparent), transparent 60%),
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-deep) 78%, transparent), color-mix(in srgb, var(--bg) 84%, transparent));
 }
 
 /* ---------- HEADER ---------- */
@@ -23,7 +23,8 @@
   width: fit-content;
   font: 700 .8rem / 1 var(--font-display);
   letter-spacing: .22em;
-  background: linear-gradient(100deg, var(--sky) 42%, #fff 50%, var(--sky) 58%) 0 0 / 250% 100%;
+  text-transform: uppercase;
+  background: linear-gradient(100deg, var(--accent) 42%, #fff 50%, var(--accent) 58%) 0 0 / 250% 100%;
   background-clip: text;
   color: transparent;
   animation: sheen 2s .5s ease-out backwards;

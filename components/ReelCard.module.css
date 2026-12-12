@@ -9,7 +9,7 @@
   padding: 14px 14px 20px;
   border: 1px solid var(--glass-line);
   border-radius: 20px;
-  background: var(--glass), rgb(7 31 51 / .35);
+  background: var(--glass), color-mix(in srgb, var(--bg-deep) 35%, transparent);
   font: 700 clamp(.78rem, 1.4vw + .45rem, .98rem) / 1.2 var(--font-display);
   letter-spacing: -.01em;
   box-shadow: inset 0 -28px 36px -24px var(--rarity-color, transparent);
@@ -28,7 +28,7 @@
   position: absolute;
   inset: auto 0 0;
   height: 6px;
-  background: var(--rarity-color, var(--sky));
+  background: var(--rarity-color, var(--accent));
 }
 
 .palette {
@@ -42,9 +42,9 @@
 .palette span { padding: 9px 12px 12px; }
 
 :global([data-winner="true"]) .card {
-  border-color: var(--rarity-color, var(--ice));
-  box-shadow: 0 0 0 1px var(--rarity-color, var(--ice)),
-              0 14px 44px color-mix(in srgb, var(--rarity-color, var(--sky)) 60%, transparent),
+  border-color: var(--rarity-color, var(--ink));
+  box-shadow: 0 0 0 1px var(--rarity-color, var(--ink)),
+              0 14px 44px color-mix(in srgb, var(--rarity-color, var(--accent)) 60%, transparent),
               inset 0 -28px 36px -24px var(--rarity-color, transparent);
 }
 :global([data-winner="true"][data-rarity="legendary"]) .card::after {

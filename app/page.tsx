@@ -1,4 +1,5 @@
 import Image from "next/image";
+import ProfessionLabel from "@/components/ProfessionLabel";
 import Randomizer from "@/components/Randomizer";
 import styles from "./page.module.css";
 
@@ -18,14 +19,14 @@ export default function Page() {
       </div>
 
       <header className={styles.top}>
-        <h1>Creativity Maxxing Case</h1>
-        <p className={styles.subtitle} />
+        <h1>Creativity Maxxing</h1>
+        <ProfessionLabel className={styles.subtitle} />
       </header>
 
       <Randomizer />
 
       <footer className={styles.footer}>
-        <p>V2.1</p>
+        <p>V 0.3.0</p>
       </footer>
       <noscript>
         <p className={styles.noscript}>This page needs JavaScript to roll.</p>
