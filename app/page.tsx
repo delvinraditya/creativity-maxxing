@@ -18,7 +18,7 @@ export default function Page() {
       </div>
 
       <header className={styles.top}>
-        <h1>Create Something Case</h1>
+        <h1>Creativity Maxxing Case</h1>
         <p className={styles.subtitle} />
       </header>
 
