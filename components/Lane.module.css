@@ -94,6 +94,17 @@
   background: var(--glass);
   backdrop-filter: var(--blur);
   box-shadow: 0 24px 60px rgb(3 14 24 / .45), inset 0 1px 0 rgb(255 255 255 / .35);
+  transition: border-color .6s, box-shadow .6s;
+}
+/* Setelah mendarat: glow panel dan tombol Roll mengikuti warna rarity */
+.lane[data-state="done"] .plate {
+  border-color: color-mix(in srgb, var(--rarity-color) 60%, transparent);
+  box-shadow: 0 24px 60px rgb(3 14 24 / .45),
+              0 0 56px color-mix(in srgb, var(--rarity-color) 45%, transparent),
+              inset 0 1px 0 rgb(255 255 255 / .35);
+}
+.lane[data-state="done"] .button {
+  box-shadow: 0 8px 28px color-mix(in srgb, var(--rarity-color) 70%, transparent);
 }
 .wide { max-width: 40rem; margin-left: auto; }
 .plate h2 { font: 700 .95rem var(--font-body); color: var(--muted); }
@@ -174,5 +185,5 @@
 
 /* Spin tetap ada (inti aplikasi & sinkron suara); hanya gerak dekoratif yang dihapus */
 @media (prefers-reduced-motion: reduce) {
-  .slot, .marker, .band, .band::before, .button { transition-duration: .01ms; }
+  .slot, .marker, .band, .band::before, .plate, .button { transition-duration: .01ms; }
 }
