@@ -17,10 +17,6 @@ export default function Page() {
         />
       </div>
 
-      <a href="https://instagram.com/dlvyne" className={styles.logo} target="_blank" rel="noopener" aria-label="Instagram @dlvyne">
-        <Image src="/images/DDDDV-05.png" alt="" width={46} height={46} />
-      </a>
-
       <header className={styles.top}>
         <h1>Create Something Case</h1>
         <p className={styles.subtitle} />
