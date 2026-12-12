@@ -1,26 +1,40 @@
-@import "tailwindcss";
-
+/* Token desain: ubah di sini, semua komponen mengikutinya. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --navy: #0D3A5C;
+  --navy-deep: #071F33;
+  --ice: #E8F4FD;
+  --sky: #62BAF2;
+  --muted: rgb(232 244 253 / .74);
+
+  --glass: linear-gradient(135deg, rgb(232 244 253 / .20), rgb(232 244 253 / .06));
+  --glass-line: rgb(232 244 253 / .28);
+  --blur: blur(20px) saturate(150%);
+
+  --font-display: var(--font-unbounded), system-ui, sans-serif;
+  --font-body: var(--font-nunito), system-ui, sans-serif;
+
+  --card-w: clamp(116px, 30vw, 172px);
+  --card-h: clamp(124px, 28vw, 168px);
+  --card-gap: 12px;
+
+  --gutter: clamp(16px, 4vw, 56px);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+[data-rarity="common"] { --rarity-color: #B8D4EA; }
+[data-rarity="uncommon"] { --rarity-color: #62BAF2; }
+[data-rarity="rare"] { --rarity-color: #3F7BFF; }
+[data-rarity="epic"] { --rarity-color: #A064FF; }
+[data-rarity="legendary"] { --rarity-color: #FFC83D; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { color-scheme: dark; }
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  font-family: var(--font-body);
+  line-height: 1.5;
+  color: var(--ice);
+  background: var(--navy-deep);
 }
+:focus-visible { outline: 2px solid var(--ice); outline-offset: 3px; }
+::selection { background: var(--sky); color: var(--navy-deep); }

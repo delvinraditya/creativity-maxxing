@@ -1,0 +1,61 @@
+/* Warna --rarity-color dan status pemenang diwarisi dari slot pembungkus */
+.card {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 14px 14px 20px;
+  border: 1px solid var(--glass-line);
+  border-radius: 20px;
+  background: var(--glass), rgb(7 31 51 / .35);
+  font: 700 clamp(.78rem, 1.4vw + .45rem, .98rem) / 1.2 var(--font-display);
+  letter-spacing: -.01em;
+  box-shadow: inset 0 -28px 36px -24px var(--rarity-color, transparent);
+  transition: border-color .5s, box-shadow .5s;
+}
+.card::before {
+  content: attr(data-initial);
+  position: absolute;
+  top: -.1em;
+  right: .1em;
+  font: 800 5.4rem / 1 var(--font-display);
+  opacity: .12;
+}
+.card::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 6px;
+  background: var(--rarity-color, var(--sky));
+}
+
+.palette {
+  padding: 0;
+  justify-content: flex-start;
+  font: 700 .76rem / 1.25 var(--font-body);
+}
+.palette::before { display: none; }
+.chips { flex: 1; display: flex; }
+.chips i { flex: 1; }
+.palette span { padding: 9px 12px 12px; }
+
+:global([data-winner="true"]) .card {
+  border-color: var(--rarity-color, var(--ice));
+  box-shadow: 0 0 0 1px var(--rarity-color, var(--ice)),
+              0 14px 44px color-mix(in srgb, var(--rarity-color, var(--sky)) 60%, transparent),
+              inset 0 -28px 36px -24px var(--rarity-color, transparent);
+}
+:global([data-winner="true"][data-rarity="legendary"]) .card::after {
+  background: linear-gradient(90deg, #FFC83D, #FFF3C4, #FFC83D) 0 0 / 200% 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :global([data-winner="true"][data-rarity="legendary"]) .card::after { animation: gold-shine 2s linear infinite; }
+  @keyframes gold-shine { to { background-position: -200% 0; } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card { transition-duration: .01ms; }
+}

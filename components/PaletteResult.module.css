@@ -1,0 +1,20 @@
+.swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+.swatch {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 92px;
+  padding: 8px 4px;
+  border: 1px solid rgb(255 255 255 / .38);
+  border-radius: 16px;
+  font: 700 .72rem / 1 var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
+.swatch.empty { border: 1px dashed var(--glass-line); background: rgb(232 244 253 / .06); }
+
+.reveal { animation: reveal .45s .35s ease-out backwards; }
+@keyframes reveal { from { opacity: 0; transform: translateY(10px); } }
+
+@media (max-width: 720px) {
+  .swatch { height: 76px; }
+}
