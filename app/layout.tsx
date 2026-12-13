@@ -17,7 +17,7 @@ const fontVariables = [unbounded, nunito, playfair, inter, space, dm, courier, k
   .map((font) => font.variable)
   .join(" ");
 
-export const metadata: Metadata = { title: "Create Something" };
+export const metadata: Metadata = { title: "Creativity Maxxing" };
 export const viewport: Viewport = { themeColor: "#0D3A5C", viewportFit: "cover" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
