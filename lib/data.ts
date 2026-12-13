@@ -25,7 +25,7 @@ const DESIGN_THEMES: Theme[] = [
   { name: "Social Media Post", rarity: "common" },
   { name: "Book Cover", rarity: "rare" },
   { name: "Logo Concept", rarity: "epic" },
-  { name: "Camera Roll", rarity: "legendary" },
+  { name: "Brand Guideline", rarity: "legendary" },
 ];
 
 const DESIGN_PALETTES: Palette[] = [
